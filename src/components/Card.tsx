@@ -29,19 +29,24 @@ class Card extends React.Component<Props> {
           );
         })}
         {colors.length > 0 && (
-          <div className="flex p-1 border border-gray-300 rounded-sm">
-            {colors.map((color) => {
-              const percent = Number.parseInt((color.percent * 100).toString());
-              return (
-                <span
-                  className={`block h-4 grow-[${percent}] shrink-0 basis-[${percent}%]`}
-                  style={{ backgroundColor: color.color }}
-                  key={color.color}
-                >
-                  {percent}%
-                </span>
-              );
-            })}
+          <div className="mt-3">
+            <p className="text-sm text-gray-500 font-semibold mb-1">
+              Palette colors
+            </p>
+            <div className="flex h-5 p-1 border border-gray-300 rounded-sm">
+              {colors.map((color) => {
+                const percent = Number.parseInt(
+                  (color.percent * 100).toString()
+                );
+                return (
+                  <span
+                    className="h-full"
+                    style={{ backgroundColor: color.color, flex: percent }}
+                    key={color.color}
+                  ></span>
+                );
+              })}
+            </div>
           </div>
         )}
       </div>
