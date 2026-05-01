@@ -1,11 +1,12 @@
 import React from 'react';
 
-class SearchPanel extends React.Component {
-  state = {
-    number: 0,
-  };
+type Props = {
+  initialSearch: string;
+};
 
+class SearchPanel extends React.Component<Props> {
   render() {
+    const { initialSearch } = this.props;
     return (
       <div className="flex gap-3 items-center">
         <label htmlFor="search" aria-hidden="true" className="hidden">
@@ -16,6 +17,7 @@ class SearchPanel extends React.Component {
           id="search"
           name="search"
           className="border border-gray-300 rounded-sm p-2"
+          defaultValue={initialSearch}
         />
         <button type="submit" className="bg-blue-500 text-white rounded-sm p-2">
           Search

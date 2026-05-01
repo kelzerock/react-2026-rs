@@ -9,6 +9,7 @@ import {
   ResponseType,
 } from '../type/types';
 import { fetchData } from '../fetch/fetchData';
+import { handlerLocalStorage } from '../fetch/handlerLocalStorage';
 
 type State = {
   navigation: NavigationType;
@@ -23,20 +24,24 @@ class Main extends React.Component {
       totalrecords: 0,
       pages: 0,
       page: 1,
-      next: '',
-      prev: '',
+      next: null,
+      prev: null,
       responsetime: '',
     },
     items: [],
   };
 
   async componentDidMount(): Promise<void> {
+    const search = handlerLocalStorage.getItem('search');
+    const lastSearch = search || this.state.search;
     const params = new URLSearchParams({
       apikey: API_KEY,
-      title: this.state.search,
+      title: lastSearch,
       fields: 'images, colors, title, culture, dated, technique, people',
       page: this.state.navigation.page.toString(),
     });
+
+    this.setState({ search: lastSearch });
 
     this.setNewDataToState(params)();
   }
@@ -46,6 +51,7 @@ class Main extends React.Component {
     const formData = new FormData(event.target as HTMLFormElement);
     const search = formData.get('search') as string;
     console.log(search);
+    handlerLocalStorage.setItem('search', search);
     this.setState({ search });
   };
 
@@ -82,7 +88,7 @@ class Main extends React.Component {
         className="flex-1 p-4 border-4 border-gray-500 rounded-sm"
       >
         <form onSubmit={this.handleSearch}>
-          <SearchPanel />
+          <SearchPanel initialSearch={this.state.search} />
         </form>
         <CardList items={this.state.items} />
       </main>

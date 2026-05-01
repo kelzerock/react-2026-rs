@@ -5,8 +5,8 @@ export const NavigationSchema = z.object({
   totalrecords: z.number(),
   pages: z.number(),
   page: z.number(),
-  next: z.string().optional(),
-  prev: z.string().optional(),
+  next: z.string().nullable().optional(),
+  prev: z.string().nullable().optional(),
   responsetime: z.string(),
 });
 
