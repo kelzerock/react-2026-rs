@@ -19,16 +19,18 @@ class Card extends React.Component<Props> {
         {people?.map((person) => {
           return <p key={person.name}>{person.name}</p>;
         })}
-        {images.map((image) => {
-          return (
-            <img
-              key={image.baseimageurl}
-              src={image.baseimageurl}
-              alt={image.format}
-            />
-          );
-        })}
-        {colors.length > 0 && (
+        {images &&
+          images.length > 0 &&
+          images.map((image) => {
+            return (
+              <img
+                key={image.baseimageurl}
+                src={image.baseimageurl}
+                alt={image.format}
+              />
+            );
+          })}
+        {colors && colors.length > 0 && (
           <div className="mt-3">
             <p className="text-sm text-gray-500 font-semibold mb-1">
               Palette colors

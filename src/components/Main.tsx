@@ -1,25 +1,28 @@
 import React from 'react';
 import SearchPanel from './SearchPanel';
 import CardList from './CardList';
-import { API_KEY, API_URL } from '../costant/api';
+import { API_KEY } from '../costant/api';
 import { ResponseSchema } from '../scheme/scheme';
 import {
   ItemExhibitionType,
   NavigationType,
   ResponseType,
 } from '../type/types';
+import { fetchData } from '../fetch/fetchData';
 
 type State = {
   navigation: NavigationType;
   items: ItemExhibitionType[];
+  search: string;
 };
 class Main extends React.Component {
   state: State = {
+    search: '',
     navigation: {
       totalrecordsperquery: 0,
       totalrecords: 0,
       pages: 0,
-      page: 0,
+      page: 1,
       next: '',
       prev: '',
       responsetime: '',
@@ -30,25 +33,55 @@ class Main extends React.Component {
   async componentDidMount(): Promise<void> {
     const params = new URLSearchParams({
       apikey: API_KEY,
-      title: '',
+      title: this.state.search,
       fields: 'images, colors, title, culture, dated, technique, people',
+      page: this.state.navigation.page.toString(),
     });
-    const response = await fetch(`${API_URL}object?${params.toString()}`);
-    const data = await response.json();
-    console.log({ data });
-    const dataValidated: ResponseType = ResponseSchema.parse(data);
-    this.setState({
-      navigation: dataValidated.info,
-      items: dataValidated.records,
-    });
+
+    this.setNewDataToState(params)();
   }
+
+  handleSearch = (event: React.FormEvent<HTMLFormElement>): void => {
+    event.preventDefault();
+    const formData = new FormData(event.target as HTMLFormElement);
+    const search = formData.get('search') as string;
+    console.log(search);
+    this.setState({ search });
+  };
+
+  setNewDataToState = (params: URLSearchParams) => async () => {
+    const data = await fetchData(params);
+    console.log({ data });
+    if (data) {
+      const dataValidated: ResponseType = ResponseSchema.parse(data);
+      this.setState({
+        navigation: dataValidated.info,
+        items: dataValidated.records,
+      });
+    }
+  };
+
+  componentDidUpdate(
+    prevProps: Readonly<State>,
+    prevState: Readonly<State>
+  ): void {
+    if (prevState.search !== this.state.search) {
+      const params = new URLSearchParams({
+        apikey: API_KEY,
+        title: this.state.search,
+        fields: 'images, colors, title, culture, dated, technique, people',
+      });
+      this.setNewDataToState(params)();
+    }
+  }
+
   render() {
     return (
       <main
         id="main"
         className="flex-1 p-4 border-4 border-gray-500 rounded-sm"
       >
-        <form>
+        <form onSubmit={this.handleSearch}>
           <SearchPanel />
         </form>
         <CardList items={this.state.items} />

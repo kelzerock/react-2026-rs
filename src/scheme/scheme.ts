@@ -27,10 +27,10 @@ export const ImageSchema = z.object({
 });
 
 export const ItemExhibitionSchema = z.object({
-  colors: z.array(ImageSchema),
+  colors: z.array(ImageSchema).optional(),
   culture: z.string(),
   dated: z.string().nullable().optional(),
-  images: z.array(ItemImageSchema),
+  images: z.array(ItemImageSchema).optional(),
   people: z.array(ItemAuthorSchema).optional(),
   technique: z.string().nullable().optional(),
   title: z.string(),
