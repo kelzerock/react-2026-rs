@@ -11,7 +11,7 @@ class Card extends React.Component<Props> {
       item: { title, culture, dated, technique, people, images, colors },
     } = this.props;
     return (
-      <div>
+      <div className="break-inside-avoid">
         <h2>{title}</h2>
         <p>{culture}</p>
         <p>{dated}</p>

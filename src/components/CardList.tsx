@@ -9,7 +9,7 @@ type Props = {
 class CardList extends React.Component<Props> {
   render() {
     return (
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div className="columns-1 md:columns-2 lg:columns-3 gap-4">
         {this.props.items.map((item) => {
           return <Card key={item.id} item={item} />;
         })}
