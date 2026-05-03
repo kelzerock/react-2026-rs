@@ -2,7 +2,7 @@ import React from 'react';
 
 type State = {
   text: string;
-  interval: NodeJS.Timeout | null;
+  interval: ReturnType<typeof setInterval> | null;
 };
 
 class Spiner extends React.Component {

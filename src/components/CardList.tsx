@@ -1,5 +1,5 @@
 import React from 'react';
-import { ItemExhibitionType } from '../type/types';
+import type { ItemExhibitionType } from '../type/types';
 import Card from './Card';
 
 type Props = {

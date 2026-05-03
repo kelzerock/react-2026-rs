@@ -3,7 +3,7 @@ import SearchPanel from './SearchPanel';
 import CardList from './CardList';
 import { API_KEY } from '../costant/api';
 import { ResponseSchema } from '../scheme/scheme';
-import {
+import type {
   ItemExhibitionType,
   NavigationType,
   ResponseType,
@@ -92,7 +92,7 @@ class Main extends React.Component {
   };
 
   componentDidUpdate(
-    prevProps: Readonly<State>,
+    _prevProps: Readonly<object>,
     prevState: Readonly<State>
   ): void {
     if (
