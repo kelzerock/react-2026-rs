@@ -18,6 +18,7 @@ class SearchPanel extends React.Component<Props> {
           name="search"
           className="border border-gray-300 rounded-sm p-2"
           defaultValue={initialSearch}
+          data-testid="search-input"
         />
         <button type="submit" className="bg-blue-500 text-white rounded-sm p-2">
           Search
