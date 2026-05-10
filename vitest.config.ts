@@ -12,6 +12,8 @@ export default defineConfig({
         'src/**/*.spec.{js,jsx,ts,tsx}',
         'src/index.{js,jsx,ts,tsx}',
         'src/setupTests.{js,ts}',
+        'src/main.tsx',
+        'src/type/types.ts',
         'src/**/*.d.ts',
       ],
       reporter: ['text', 'json', 'html'],

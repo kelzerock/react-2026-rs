@@ -12,6 +12,7 @@ class App extends React.Component {
       <div
         id="site-wrapper"
         className="max-w-[1000px] mx-auto min-h-screen flex flex-col gap-4 bg-gray-200 px-[20px]"
+        data-testid="site-wrapper"
       >
         <Header />
         <ErrorBoundary fallback={<ErrorFallback />}>

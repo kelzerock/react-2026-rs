@@ -36,7 +36,10 @@ class Spiner extends React.Component {
 
   render() {
     return (
-      <span className="flex h-full min-h-[300px] text-3xl text-center items-center justify-center">
+      <span
+        className="flex h-full min-h-[300px] text-3xl text-center items-center justify-center"
+        data-testid="spiner"
+      >
         <span className="relative">
           Loading
           <span className="absolute right-0 translate-x-full">
