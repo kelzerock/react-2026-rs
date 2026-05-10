@@ -11,14 +11,37 @@ class Card extends React.Component<Props> {
       item: { title, culture, dated, technique, people, images, colors },
     } = this.props;
     return (
-      <div className="break-inside-avoid">
-        <h2>{title}</h2>
-        <p>{culture}</p>
-        <p>{dated}</p>
-        <p>{technique}</p>
-        {people?.map((person) => {
-          return <p key={person.name}>{person.name}</p>;
-        })}
+      <div className="break-inside-avoid p-1 border border-gray-300 rounded-sm mb-[10px]">
+        {title && (
+          <h2>
+            Title: <span className="font-medium">{title}</span>
+          </h2>
+        )}
+        {culture && (
+          <p>
+            Culture: <span className="font-medium">{culture}</span>
+          </p>
+        )}
+        {dated && (
+          <p>
+            Dated: <span className="font-medium">{dated}</span>
+          </p>
+        )}
+        {technique && (
+          <p>
+            Technique: <span className="font-medium">{technique}</span>
+          </p>
+        )}
+        {people && people.length > 0 && (
+          <>
+            <p>Related people:</p>
+            <ul className="pl-5 list-disc">
+              {people.map((person) => {
+                return <li key={person.name}>{person.name}</li>;
+              })}
+            </ul>
+          </>
+        )}
         {images &&
           images.length > 0 &&
           images.map((image) => {

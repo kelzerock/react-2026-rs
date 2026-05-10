@@ -58,8 +58,7 @@ class Main extends React.Component {
   handleSearch = (event: React.FormEvent<HTMLFormElement>): void => {
     event.preventDefault();
     const formData = new FormData(event.target as HTMLFormElement);
-    const search = formData.get('search') as string;
-    console.log(search);
+    const search = formData.get('search').toString().trim() as string;
     if (search.trim() !== this.state.search) {
       handlerLocalStorage.setItem('search', search);
       this.setState({ search });
