@@ -48,8 +48,8 @@ class Card extends React.Component<Props> {
             return (
               <img
                 key={image.baseimageurl}
-                src={image.baseimageurl || ''}
-                alt={image.format || 'Image'}
+                src={image.baseimageurl}
+                alt={image.format}
               />
             );
           })}
@@ -61,16 +61,17 @@ class Card extends React.Component<Props> {
             <div className="flex h-5 p-1 border border-gray-300 rounded-sm">
               {colors.map((color) => {
                 const percent = Number.parseInt(
-                  ((color.percent ?? 0) * 100).toString()
+                  (color.percent * 100).toString()
                 );
                 return (
                   <span
                     className="h-full"
                     style={{
-                      backgroundColor: color.color || '',
+                      backgroundColor: color.color,
                       flex: percent,
                     }}
                     key={color.color}
+                    data-testid={`color-${color.color}`}
                   ></span>
                 );
               })}
